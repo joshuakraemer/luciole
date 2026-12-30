@@ -11,13 +11,13 @@
 #include "operations/provider_item.h"
 
 #include <algorithm>
-#include <array>
 #include <cerrno>
 #include <fcntl.h>
 #include <filesystem>
 #include <sys/stat.h>
 #include <unistd.h>
 #include <utility>
+#include <vector>
 
 namespace {
   struct TemplateSource {
@@ -377,7 +377,7 @@ bool luciole::CreateService::create(std::string name) {
                 } else if (kind == CreateKind::Document) {
                   auto& source = *target->source;
                   source.requireCurrent();
-                  std::array<char, 65536> buffer{};
+                  std::vector<char> buffer(65536);
                   std::uint64_t offset = 0;
                   while (offset < source.source.revision.size) {
                     const auto count = ::pread(

@@ -14,6 +14,7 @@
 #include <limits>
 #include <set>
 #include <unistd.h>
+#include <vector>
 
 namespace {
   using namespace luciole;
@@ -137,8 +138,8 @@ namespace {
     Fd output;
     std::uint64_t bytes = 0;
     std::size_t metadataBytes = 0;
-    // One buffer per job, rather than a large stack frame for every nested folder.
-    std::array<char, 65536> buffer{};
+    // On the heap: worker threads can have 128 KiB stacks (musl).
+    std::vector<char> buffer = std::vector<char>(65536);
     std::unique_ptr<struct archive, decltype(&archive_write_free)> value{archive_write_new(), &archive_write_free};
     Writer(
         const std::string& filename, const ArchiveFormatInfo& format, ArchiveCompressionLevel level, Work& request,

@@ -2,8 +2,10 @@
 
 #include "i18n/i18n.h"
 
+#include <array>
 #include <cstdio>
 #include <limits>
+#include <vector>
 
 namespace {
   [[noreturn]] void decodeError(lzma_ret status) {
@@ -78,7 +80,7 @@ std::size_t luciole::archive_work::XzInput::read(std::span<char> buffer) {
 void luciole::archive_work::XzInput::finish() {
   // TAR stops at its end markers; drain the remaining XZ frames, checks and
   // padding before accepting a catalog or publishing extracted data.
-  std::array<char, 65536> discard{};
+  std::vector<char> discard(65536);
   while (read(discard) != 0) {
   }
 }

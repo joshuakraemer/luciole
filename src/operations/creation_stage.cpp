@@ -11,6 +11,7 @@
 #include <glib.h>
 #include <unistd.h>
 #include <utility>
+#include <vector>
 
 namespace {
   std::string namedDirectory(int fd) {
@@ -155,7 +156,7 @@ namespace {
 } // namespace
 
 void luciole::copyCreationData(int source, int output, std::uint64_t size, const CancelToken& token) {
-  std::array<char, 65536> buffer{};
+  std::vector<char> buffer(65536);
   std::uint64_t offset = 0;
   while (offset < size) {
     if (token.cancelled()) {

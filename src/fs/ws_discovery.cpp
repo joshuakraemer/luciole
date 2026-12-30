@@ -227,6 +227,7 @@ namespace {
     if (pollingCancel) {
       poll.push_back(cancelFd);
     }
+    std::vector<char> buffer(luciole::wsd::kPacketLimit);
     while (!token.cancelled()) {
       if (networkChanged->load()) {
         emit({.restart = true});
@@ -272,7 +273,6 @@ namespace {
           continue;
         }
         for (unsigned batch = 0; batch < 32; ++batch) {
-          std::array<char, luciole::wsd::kPacketLimit> buffer{};
           GInputVector input{buffer.data(), buffer.size()};
           GSocketAddress* raw = nullptr;
           int flags = 0;

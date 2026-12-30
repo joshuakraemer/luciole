@@ -4,7 +4,6 @@
 #include "i18n/i18n.h"
 
 #include <algorithm>
-#include <array>
 #include <cerrno>
 #include <condition_variable>
 #include <csignal>
@@ -18,6 +17,7 @@
 #include <termios.h>
 #include <thread>
 #include <unistd.h>
+#include <vector>
 
 namespace {
   using namespace luciole;
@@ -139,7 +139,7 @@ namespace {
     }
   }
   bool copyOutput(Child& child, int output, std::uint64_t maximum, Work& work, bool probe) {
-    std::array<char, 64U * 1024U> buffer{};
+    std::vector<char> buffer(64U * 1024U);
     std::uint64_t total = 0;
     std::string prefix;
     auto* stream = g_subprocess_get_stdout_pipe(child.process.get());

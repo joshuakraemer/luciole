@@ -6,11 +6,11 @@
 #include "system/icon_resolver.h"
 
 #include <algorithm>
-#include <array>
 #include <deque>
 #include <fcntl.h>
 #include <unistd.h>
 #include <unordered_map>
+#include <vector>
 
 namespace {
   constexpr std::size_t kMaxEntries = 128;
@@ -24,7 +24,7 @@ namespace {
     if (fd < 0) {
       return {};
     }
-    std::array<char, 256U * 1024U + 1> bytes{};
+    std::vector<char> bytes(256U * 1024U + 1);
     std::size_t count = 0;
     while (count < bytes.size()) {
       const auto read = ::read(fd, bytes.data() + count, bytes.size() - count);

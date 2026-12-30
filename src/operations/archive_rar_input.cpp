@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <array>
 #include <cstdio>
+#include <vector>
 
 namespace {
   using namespace luciole;
@@ -228,7 +229,7 @@ void luciole::archive_work::verifyRar4Stored(Input& input, std::int64_t offset, 
       if (bytes[25] == 0x30) {
         input.seek(start, SEEK_SET);
         input.seek(size, SEEK_CUR);
-        std::array<unsigned char, 65536> buffer{};
+        std::vector<unsigned char> buffer(65536);
         std::uint32_t checksum = 0;
         auto remaining = packed;
         while (remaining) {

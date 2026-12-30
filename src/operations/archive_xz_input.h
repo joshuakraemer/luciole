@@ -2,8 +2,8 @@
 
 #include "operations/archive_input.h"
 
-#include <array>
 #include <lzma.h>
+#include <vector>
 
 namespace luciole::archive_work {
   // Decode outside libarchive to validate concatenated frames, integrity checks and trailing padding.
@@ -22,7 +22,7 @@ namespace luciole::archive_work {
     Input& m_input;
     Work& m_work;
     lzma_stream m_stream = LZMA_STREAM_INIT;
-    std::array<char, 65536> m_encoded{};
+    std::vector<char> m_encoded = std::vector<char>(65536);
     std::uint64_t m_decoded = 0, m_budget;
     bool m_eof = false, m_finished = false;
   };

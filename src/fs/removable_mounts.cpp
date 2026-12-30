@@ -1,13 +1,13 @@
 #include "fs/removable_block_device.h"
 #include "fs/system_mounts.h"
 
-#include <array>
 #include <gio/gunixmounts.h>
 #include <map>
 #include <memory>
 #include <mntent.h>
 #include <set>
 #include <sys/stat.h>
+#include <vector>
 
 namespace {
   // GUnixMountPoint omits fstab bind entries, and mountinfo cannot distinguish a whole-filesystem bind from its source.
@@ -16,7 +16,7 @@ namespace {
     const std::unique_ptr<FILE, decltype(&endmntent)> file(setmntent(fstab, "re"), &endmntent);
     if (file) {
       struct mntent entry{};
-      std::array<char, 65536> buffer{};
+      std::vector<char> buffer(65536);
       while (getmntent_r(file.get(), &entry, buffer.data(), buffer.size())) {
         if (hasmntopt(&entry, "bind") || hasmntopt(&entry, "rbind") || hasmntopt(&entry, "x-gvfs-hide")) {
           std::string_view path(entry.mnt_dir);

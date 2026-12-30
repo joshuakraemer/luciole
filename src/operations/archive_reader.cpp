@@ -9,7 +9,6 @@
 #include <algorithm>
 #include <archive.h>
 #include <archive_entry.h>
-#include <array>
 #include <cerrno>
 #include <cstring>
 #include <endian.h>
@@ -18,6 +17,7 @@
 #include <map>
 #include <set>
 #include <unistd.h>
+#include <vector>
 
 namespace {
   using namespace luciole;
@@ -50,7 +50,8 @@ namespace {
     std::string filename, original;
     std::optional<std::string> single = compressedFileName(Location::fromPath(filename));
     std::unique_ptr<struct archive, decltype(&archive_read_free)> value{archive_read_new(), &archive_read_free};
-    std::array<char, 65536> buffer{};
+    // On the heap: worker threads can have 128 KiB stacks (musl).
+    std::vector<char> buffer = std::vector<char>(65536);
     bool checkSevenZipStart = false;
     std::optional<std::vector<SevenZipMember>> sevenzip;
     std::string sevenzipType = "7z";
